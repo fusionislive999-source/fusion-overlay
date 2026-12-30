@@ -40,27 +40,6 @@
       animation: neonPulse 2.8s ease-in-out infinite;
     }
 
-    /* Moving light shine sweep across the banner */
-    .shine {
-      position: absolute;
-      top: 0;
-      left: -40%;
-      width: 30%;
-      height: 100%;
-      background: linear-gradient(
-        105deg,
-        transparent 0%,
-        rgba(255, 255, 255, 0.04) 30%,
-        rgba(255, 220, 200, 0.35) 50%,
-        rgba(255, 40, 40, 0.18) 65%,
-        transparent 100%
-      );
-      transform: skewX(-20deg);
-      pointer-events: none;
-      animation: sweep 4.5s ease-in-out infinite;
-      mix-blend-mode: screen;
-    }
-
     /* Canvas for floating fire embers */
     #embers {
       position: absolute;
@@ -78,18 +57,11 @@
         filter: drop-shadow(0 0 16px rgba(255, 35, 20, 0.75));
       }
     }
-
-    @keyframes sweep {
-      0% { left: -40%; }
-      45% { left: 120%; }
-      100% { left: 120%; }
-    }
   </style>
 </head>
 <body>
   <div class="overlay-wrap">
     <img class="overlay-img" src="./1798657239168.png" alt="Fusion Is Live Overlay" />
-    <div class="shine"></div>
     <canvas id="embers"></canvas>
   </div>
 
