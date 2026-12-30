@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fusion Is Live - Animated Overlay</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      background: transparent;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .overlay-wrap {
+      position: relative;
+      width: 100%;
+      max-width: 1920px;
+      line-height: 0;
+      overflow: hidden;
+      /* Subtle pulsing red aura around the whole banner */
+      animation: neonPulse 2.8s ease-in-out infinite;
+    }
+
+    .overlay-img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Moving light shine sweep across the banner */
+    .shine {
+      position: absolute;
+      top: 0;
+      left: -40%;
+      width: 30%;
+      height: 100%;
+      background: linear-gradient(
+        105deg,
+        transparent 0%,
+        rgba(255, 255, 255, 0.04) 30%,
+        rgba(255, 220, 200, 0.35) 50%,
+        rgba(255, 40, 40, 0.18) 65%,
+        transparent 100%
+      );
+      transform: skewX(-20deg);
+      pointer-events: none;
+      animation: sweep 4.5s ease-in-out infinite;
+      mix-blend-mode: screen;
+    }
+
+    /* Glowing animated red scanline along the top & bottom edge */
+    .edge-glow {
+      position: absolute;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, #ff1e1e, #ff9900, #ffffff, #ff1e1e, transparent);
+      background-size: 200% 100%;
+      pointer-events: none;
+      animation: edgeFlow 3s linear infinite;
+      opacity: 0.85;
+    }
+    .edge-glow.top { top: 0; }
+    .edge-glow.bottom { bottom: 0; }
+
+    /* Canvas for floating fire embers */
+    #embers {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    @keyframes neonPulse {
+      0%, 100% {
+        filter: drop-shadow(0 0 8px rgba(255, 20, 20, 0.45));
+      }
+      50% {
+        filter: drop-shadow(0 0 22px rgba(255, 35, 20, 0.95));
+      }
+    }
+
+    @keyframes sweep {
+      0% { left: -40%; }
+      45% { left: 120%; }
+      100% { left: 120%; }
+    }
+
+    @keyframes edgeFlow {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="overlay-wrap">
+    <!-- Your uploaded overlay image -->
+    <img class="overlay-img" src="./IMG_0810.PNG" alt="Fusion Is Live Overlay" />
+
+    <!-- Animated light sweep & neon edges -->
+    <div class="shine"></div>
+    <div class="edge-glow top"></div>
+    <div class="edge-glow bottom"></div>
+
+    <!-- Animated floating fire sparks -->
+    <canvas id="embers"></canvas>
+  </div>
+
+  <script>
+    const canvas = document.getElementById("embers");
+    const ctx = canvas.getContext("2d");
+
+    let w, h, particles = [];
+
+    function resize() {
+      w = canvas.width = canvas.offsetWidth;
+      h = canvas.height = canvas.offsetHeight;
+    }
+    window.addEventListener("resize", resize);
+    resize();
+
+    function createParticle() {
+      return {
+        x: Math.random() * w,
+        y: h + Math.random() * 20,
+        size: Math.random() * 2.8 + 1,
+        speedY: Math.random() * 1.4 + 0.5,
+        speedX: (Math.random() - 0.5) * 0.8,
+        alpha: Math.random() * 0.8 + 0.2,
+        color: Math.random() > 0.35 ? "#ff3b1f" : "#ffbb33"
+      };
+    }
+
+    for (let i = 0; i < 45; i++) {
+      const p = createParticle();
+      p.y = Math.random() * h;
+      particles.push(p);
+    }
+
+    function animate() {
+      ctx.clearRect(0, 0, w, h);
+
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+        p.y -= p.speedY;
+        p.x += p.speedX;
+        p.alpha -= 0.004;
+
+        if (p.y < -10 || p.alpha <= 0) {
+          particles[i] = createParticle();
+          continue;
+        }
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.fillStyle = p.color;
+        ctx.globalAlpha = p.alpha;
+        ctx.shadowBlur = 10;
+        ctx.shadowColor = p.color;
+        ctx.fill();
+      }
+
+      ctx.globalAlpha = 1;
+      requestAnimationFrame(animate);
+    }
+
+    animate();
+  </script>
+</body>
+</html>
