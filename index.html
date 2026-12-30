@@ -21,20 +21,23 @@
       overflow: hidden;
     }
 
+    /* Shrink-wraps tightly to the image instead of spanning the whole screen */
     .overlay-wrap {
       position: relative;
-      width: 100%;
-      max-width: 1920px;
+      display: inline-block;
+      width: fit-content;
+      max-width: 100%;
       line-height: 0;
       overflow: hidden;
-      /* Subtle pulsing red aura around the whole banner */
-      animation: neonPulse 2.8s ease-in-out infinite;
+      border: none;
+      background: transparent;
     }
 
     .overlay-img {
-      width: 100%;
-      height: auto;
       display: block;
+      max-width: 100%;
+      height: auto;
+      animation: neonPulse 2.8s ease-in-out infinite;
     }
 
     /* Moving light shine sweep across the banner */
@@ -58,21 +61,6 @@
       mix-blend-mode: screen;
     }
 
-    /* Glowing animated red scanline along the top & bottom edge */
-    .edge-glow {
-      position: absolute;
-      left: 0;
-      width: 100%;
-      height: 3px;
-      background: linear-gradient(90deg, transparent, #ff1e1e, #ff9900, #ffffff, #ff1e1e, transparent);
-      background-size: 200% 100%;
-      pointer-events: none;
-      animation: edgeFlow 3s linear infinite;
-      opacity: 0.85;
-    }
-    .edge-glow.top { top: 0; }
-    .edge-glow.bottom { bottom: 0; }
-
     /* Canvas for floating fire embers */
     #embers {
       position: absolute;
@@ -84,10 +72,10 @@
 
     @keyframes neonPulse {
       0%, 100% {
-        filter: drop-shadow(0 0 8px rgba(255, 20, 20, 0.45));
+        filter: drop-shadow(0 0 6px rgba(255, 20, 20, 0.35));
       }
       50% {
-        filter: drop-shadow(0 0 22px rgba(255, 35, 20, 0.95));
+        filter: drop-shadow(0 0 16px rgba(255, 35, 20, 0.75));
       }
     }
 
@@ -96,24 +84,12 @@
       45% { left: 120%; }
       100% { left: 120%; }
     }
-
-    @keyframes edgeFlow {
-      0% { background-position: 200% 0; }
-      100% { background-position: -200% 0; }
-    }
   </style>
 </head>
 <body>
   <div class="overlay-wrap">
-    <!-- Your uploaded overlay image -->
     <img class="overlay-img" src="./1798657239168.png" alt="Fusion Is Live Overlay" />
-
-    <!-- Animated light sweep & neon edges -->
     <div class="shine"></div>
-    <div class="edge-glow top"></div>
-    <div class="edge-glow bottom"></div>
-
-    <!-- Animated floating fire sparks -->
     <canvas id="embers"></canvas>
   </div>
 
